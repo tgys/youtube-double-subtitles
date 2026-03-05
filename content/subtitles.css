@@ -1,0 +1,361 @@
+/* YouTube Auto Subtitles - Subtitle Styles */
+/* Positioned above YouTube's native subtitles with proper spacing */
+
+.yas-subtitle-container {
+  position: absolute;
+  /* Default position - comfortably above where YouTube captions typically appear */
+  /* YouTube native captions are usually at bottom: 10-15% */
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 60; /* Above YouTube's captions (z-index ~50) */
+  pointer-events: none;
+  font-family: 'YouTube Noto', Roboto, Arial, Helvetica, sans-serif;
+  /* Smooth transitions when repositioning */
+  transition: bottom 0.3s ease-out;
+}
+
+.yas-subtitle-line {
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 1.4em;
+  line-height: 1.4;
+  text-align: center;
+  max-width: 100%;
+  word-wrap: break-word;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  /* Distinguish from YouTube's native subtitles */
+  border-left: 3px solid #ff6b6b;
+  animation: yas-slide-in 0.2s ease-out;
+}
+
+.yas-subtitle-line.yas-interim {
+  opacity: 0.7;
+  font-style: italic;
+  border-left-color: #ffd93d;
+}
+
+.yas-subtitle-line.yas-final {
+  opacity: 1;
+  border-left-color: #6bcb77;
+}
+
+/* Secondary subtitle line (second language) */
+.yas-subtitle-line.yas-secondary {
+  font-size: 1.2em;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-left-color: #4a90d9;
+}
+
+.yas-subtitle-line.yas-secondary.yas-interim {
+  border-left-color: #7bb8f5;
+}
+
+.yas-subtitle-line.yas-secondary.yas-final {
+  border-left-color: #4a90d9;
+}
+
+.yas-subtitle-line.yas-fade-out {
+  animation: yas-fade-out 0.5s ease-out forwards;
+}
+
+@keyframes yas-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes yas-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   POSITIONING WHEN YOUTUBE CAPTIONS ARE VISIBLE
+   Move our subtitles higher to avoid overlap
+   ======================================== */
+
+/* When YouTube's caption window container is present and has content */
+.ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container,
+.ytp-caption-window-bottom:not(:empty) ~ .yas-subtitle-container,
+.caption-window:not(:empty) ~ .yas-subtitle-container,
+.captions-text:not(:empty) ~ .yas-subtitle-container {
+  bottom: 35%;
+}
+
+/* Handle cases where caption container is a sibling at different DOM levels */
+#movie_player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container,
+#movie_player:has(.caption-window:not(:empty)) .yas-subtitle-container,
+.html5-video-player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container,
+.html5-video-player:has(.caption-window:not(:empty)) .yas-subtitle-container {
+  bottom: 35%;
+}
+
+/* When captions are visible via the captions button being active */
+#movie_player.captions-visible .yas-subtitle-container,
+.html5-video-player.ytp-caption-window-container-visible .yas-subtitle-container {
+  bottom: 35%;
+}
+
+/* Our custom class added via JavaScript for reliable caption detection */
+#movie_player.yas-captions-visible .yas-subtitle-container,
+.html5-video-player.yas-captions-visible .yas-subtitle-container {
+  bottom: 35%;
+}
+
+/* ========================================
+   FULLSCREEN MODE
+   ======================================== */
+
+:fullscreen .yas-subtitle-container,
+:-webkit-full-screen .yas-subtitle-container,
+:-moz-full-screen .yas-subtitle-container,
+::backdrop .yas-subtitle-container {
+  bottom: 20%;
+  font-size: 1.2em;
+}
+
+:fullscreen .yas-subtitle-line,
+:-webkit-full-screen .yas-subtitle-line,
+:-moz-full-screen .yas-subtitle-line {
+  font-size: 1.6em;
+  padding: 12px 24px;
+}
+
+/* Fullscreen with YouTube captions visible */
+:fullscreen .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container,
+:-webkit-full-screen .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container,
+:-moz-full-screen .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container {
+  bottom: 32%;
+}
+
+:fullscreen #movie_player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container,
+:-webkit-full-screen #movie_player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container,
+:-moz-full-screen #movie_player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container {
+  bottom: 32%;
+}
+
+:fullscreen #movie_player.yas-captions-visible .yas-subtitle-container,
+:-webkit-full-screen #movie_player.yas-captions-visible .yas-subtitle-container,
+:-moz-full-screen #movie_player.yas-captions-visible .yas-subtitle-container {
+  bottom: 32%;
+}
+
+/* ========================================
+   THEATER MODE
+   ======================================== */
+
+.ytp-big-mode .yas-subtitle-container {
+  bottom: 20%;
+}
+
+.ytp-big-mode .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container,
+.ytp-big-mode:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container {
+  bottom: 33%;
+}
+
+.ytp-big-mode.yas-captions-visible .yas-subtitle-container {
+  bottom: 33%;
+}
+
+/* ========================================
+   MINI PLAYER
+   ======================================== */
+
+.ytp-miniplayer .yas-subtitle-container {
+  bottom: 28%;
+  width: 95%;
+}
+
+.ytp-miniplayer .yas-subtitle-line {
+  font-size: 0.9em;
+  padding: 4px 8px;
+}
+
+.ytp-miniplayer .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container {
+  bottom: 40%;
+}
+
+/* ========================================
+   PICTURE-IN-PICTURE MODE
+   ======================================== */
+
+:picture-in-picture .yas-subtitle-container {
+  bottom: 25%;
+  width: 95%;
+}
+
+:picture-in-picture .yas-subtitle-line {
+  font-size: 0.8em;
+  padding: 4px 8px;
+}
+
+/* ========================================
+   RTL LANGUAGE SUPPORT
+   ======================================== */
+
+.yas-subtitle-line[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  border-left: none;
+  border-right: 3px solid #6bcb77;
+}
+
+.yas-subtitle-line[dir="rtl"].yas-interim {
+  border-right-color: #ffd93d;
+}
+
+.yas-subtitle-line[dir="rtl"]:not(.yas-interim):not(.yas-final) {
+  border-right-color: #ff6b6b;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+/* Small players / mobile */
+@media (max-width: 640px) {
+  .yas-subtitle-container {
+    bottom: 24%;
+    width: 95%;
+  }
+
+  .yas-subtitle-line {
+    font-size: 1em;
+    padding: 6px 12px;
+  }
+
+  /* With captions on small screens */
+  .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container,
+  #movie_player:has(.ytp-caption-window-container:not(:empty)) .yas-subtitle-container,
+  #movie_player.yas-captions-visible .yas-subtitle-container {
+    bottom: 38%;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 400px) {
+  .yas-subtitle-container {
+    bottom: 26%;
+    width: 98%;
+  }
+
+  .yas-subtitle-line {
+    font-size: 0.9em;
+    padding: 4px 8px;
+  }
+}
+
+/* Tablets / medium screens */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .yas-subtitle-container {
+    bottom: 22%;
+    width: 92%;
+  }
+
+  .yas-subtitle-line {
+    font-size: 1.2em;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1440px) {
+  .yas-subtitle-container {
+    max-width: 1400px;
+  }
+
+  .yas-subtitle-line {
+    font-size: 1.5em;
+    padding: 10px 20px;
+  }
+}
+
+/* ========================================
+   YOUTUBE SHORTS SUPPORT
+   ======================================== */
+
+/* Shorts player adjustments */
+ytd-shorts .yas-subtitle-container,
+#shorts-player .yas-subtitle-container,
+.ytd-shorts .yas-subtitle-container {
+  bottom: 30%;
+  width: 85%;
+  max-width: 400px;
+}
+
+ytd-shorts .yas-subtitle-line,
+#shorts-player .yas-subtitle-line {
+  font-size: 1em;
+  padding: 6px 12px;
+}
+
+/* ========================================
+   HIGH CONTRAST / ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-contrast: high) {
+  .yas-subtitle-line {
+    background-color: rgba(0, 0, 0, 0.95);
+    border-left-width: 4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .yas-subtitle-container {
+    transition: none;
+  }
+
+  .yas-subtitle-line {
+    animation: none;
+  }
+
+  .yas-subtitle-line.yas-fade-out {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   EMBEDDED PLAYER SUPPORT
+   ======================================== */
+
+/* When YouTube is embedded in an iframe */
+.ytp-embed .yas-subtitle-container {
+  bottom: 24%;
+}
+
+.ytp-embed .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container {
+  bottom: 36%;
+}
+
+/* ========================================
+   LIVE STREAM SUPPORT
+   ======================================== */
+
+/* Live streams have additional UI elements */
+.ytp-live .yas-subtitle-container {
+  bottom: 24%;
+}
+
+.ytp-live .ytp-caption-window-container:not(:empty) ~ .yas-subtitle-container {
+  bottom: 36%;
+}

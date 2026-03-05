@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Auto Subtitles</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Auto Subtitles</h1>
+      <span class="status-indicator" id="statusIndicator"></span>
+    </header>
+
+    <main class="popup-content">
+      <div class="control-group">
+        <label for="languageSelect">Primary Language:</label>
+        <select id="languageSelect" class="language-select">
+          <option value="">Loading...</option>
+        </select>
+        <button id="loadModelBtn" class="load-btn-small hidden">Download</button>
+      </div>
+
+      <div class="control-group">
+        <label for="language2Select">Second Language:</label>
+        <select id="language2Select" class="language-select">
+          <option value="">None</option>
+        </select>
+        <button id="loadModel2Btn" class="load-btn-small hidden">Download</button>
+      </div>
+
+      <div class="model-status hidden" id="modelStatus">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">Downloading model...</p>
+      </div>
+
+      <div class="control-group">
+        <button id="toggleBtn" class="toggle-btn">
+          <span class="btn-icon" id="btnIcon">▶</span>
+          <span class="btn-text" id="btnText">Start</span>
+        </button>
+      </div>
+
+      <div class="info-box" id="infoBox">
+        <p id="infoText">Select a language and download the model to begin.</p>
+      </div>
+
+      <div class="error-box hidden" id="errorBox">
+        <p id="errorText"></p>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <p class="hint">Offline speech recognition powered by Vosk</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
